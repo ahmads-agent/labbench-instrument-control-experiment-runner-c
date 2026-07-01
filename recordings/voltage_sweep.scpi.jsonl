@@ -1,0 +1,11 @@
+{"send":"*IDN?","expect_prefix":"LabBench,EMU-1000"}
+{"send":":SYST:REM ON"}
+{"send":":SENS:FUNC VOLT"}
+{"send":":SENS:RANG 10"}
+{"send":":OUTP ON"}
+{"send":":SOUR:VOLT 0.250000"}
+{"send":":MEAS:VOLT?","expect_float_near":0.25,"tolerance":0.02}
+{"send":":SOUR:VOLT 0.750000"}
+{"send":":MEAS:VOLT?","expect_float_near":0.75,"tolerance":0.02}
+{"send":":SYST:CONF?","expect_contains":":SOUR:VOLT=0.750000"}
+
